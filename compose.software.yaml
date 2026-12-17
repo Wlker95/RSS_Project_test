@@ -1,0 +1,6 @@
+# Optional Mesa software rendering for a Linux desktop with working X11 access.
+# May be slower than GPU rendering; no NVIDIA runtime or driver changes needed.
+services:
+  jaco:
+    environment:
+      LIBGL_ALWAYS_SOFTWARE: "1"

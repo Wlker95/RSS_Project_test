@@ -1,0 +1,22 @@
+services:
+  jaco:
+    build:
+      context: .
+      target: student
+    image: jaco-kinova:humble
+    command: [ros2, launch, jaco_student_bringup, student.launch.py, "robots:=2", "backend:=fake"]
+    network_mode: host
+    init: true
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/jaco.xauth
+      QT_X11_NO_MITSHM: "1"
+      LC_NUMERIC: C
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${JACO_XAUTHORITY:-/tmp/jaco.xauth}:/tmp/jaco.xauth:ro
+    devices:
+      - /dev/dri:/dev/dri
+    shm_size: 512mb
+    stop_grace_period: 15s

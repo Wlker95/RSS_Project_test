@@ -1,0 +1,6 @@
+# Overlay on compose.fake.yaml, compose.gazebo.yaml, or either fixed-two file.
+services:
+  jaco:
+    volumes:
+      - ./scripts:/demo/scripts:ro
+      - ./student_work:/student_work:ro
